@@ -37,7 +37,7 @@ const Footer = ({ onNavigate }) => {
         </div>
         <p className="text-xs mb-2 flex justify-center items-center flex-wrap gap-2">
           <a
-            href="#home"
+            href="/"
             onClick={(e) => handleNav('home', e)}
             className="hover:underline text-gray-200 hover:text-white"
           >
@@ -45,7 +45,15 @@ const Footer = ({ onNavigate }) => {
           </a>
           <span>|</span>
           <a
-            href="#privacy"
+            href="/blog"
+            onClick={(e) => handleNav('blog', e)}
+            className="hover:underline text-gray-200 hover:text-white"
+          >
+            Editorial / Blog
+          </a>
+          <span>|</span>
+          <a
+            href="/privacy"
             onClick={(e) => handleNav('privacy', e)}
             className="hover:underline text-gray-200 hover:text-white"
           >
@@ -53,7 +61,7 @@ const Footer = ({ onNavigate }) => {
           </a>
           <span>|</span>
           <a
-            href="#terms"
+            href="/terms"
             onClick={(e) => handleNav('terms', e)}
             className="hover:underline text-gray-200 hover:text-white"
           >
@@ -61,7 +69,7 @@ const Footer = ({ onNavigate }) => {
           </a>
           <span>|</span>
           <a
-            href="#disclaimer"
+            href="/disclaimer"
             onClick={(e) => handleNav('disclaimer', e)}
             className="hover:underline text-gray-200 hover:text-white"
           >
