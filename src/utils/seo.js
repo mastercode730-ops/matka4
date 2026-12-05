@@ -1,12 +1,12 @@
 // src/utils/seo.js
 
-const BASE_URL = "http://matkasatta.biz";
+const BASE_URL = "https://matkasatta.biz";
 const SITE_PUBLISHER = "Matka Satta Biz";
 
 const DEFAULT_SEO = {
-  title: "Satta King Life — Matka Satta Biz Superfast Live Results 2026",
+  title: "Satta King Life — Matka Satta Biz Live Charts & Guides",
   description:
-    "Satta King Life live results, Desawar, Gali, Faridabad, Ghaziabad, and monthly record charts.",
+    "Check Satta King Life daily schedules, Desawar, Gali, Faridabad, and Ghaziabad live updates, historical monthly charts, FAQs, and guides on Matka Satta Biz.",
   canonical: `${BASE_URL}/`,
   ogType: "website",
   ogImage: `${BASE_URL}/favicon.png`,

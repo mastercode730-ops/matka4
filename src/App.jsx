@@ -147,7 +147,8 @@ export default function App() {
     try {
       const json = await fetchMonthlyChart(month, year);
       if (json && json.success && json.rows) {
-        setChartData(json);
+        const sortedRows = [...json.rows].sort((a, b) => Number(a.day) - Number(b.day));
+        setChartData({ ...json, rows: sortedRows });
       }
     } catch (e) {
       console.warn("[Matka4] Chart API failed:", e.message);
@@ -334,22 +335,38 @@ export default function App() {
       </header>
 
       {/* ── LIVE ANNOUNCEMENT / ADVERTISEMENT BANNER ── */}
-      {!isBlogView && announcement && announcement.active && announcement.text && (
-        <div className="adv-banner" role="alert">
-          <div className="adv-banner-inner">
-            <span className="adv-badge">📢 SPECIAL NOTICE</span>
-            <span
-              className="adv-text"
-              dangerouslySetInnerHTML={{
-                __html: announcement.text.replace(
-                  /(https?:\/\/[^\s]+)/g,
-                  '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
-                ),
-              }}
-            />
+      {!isBlogView && announcement && announcement.active && announcement.text && (() => {
+        const cleanNotice = announcement.text.replace(/downlaod/gi, "download");
+        const hasUrl = /https?:\/\/[^\s]+/.test(cleanNotice);
+        return (
+          <div className="adv-banner" role="alert">
+            <div className="adv-banner-inner">
+              <span className="adv-badge">📢 SPECIAL NOTICE</span>
+              {hasUrl ? (
+                <span
+                  className="adv-text"
+                  dangerouslySetInnerHTML={{
+                    __html: cleanNotice.replace(
+                      /(https?:\/\/[^\s]+)/g,
+                      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
+                    ),
+                  }}
+                />
+              ) : (
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="adv-text"
+                  style={{ color: "inherit", textDecoration: "underline", fontWeight: 700 }}
+                >
+                  {cleanNotice} →
+                </a>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ── CONDITIONAL ROUTING: BLOG & LEGAL PAGES vs HOME ── */}
       {activeBlogPost && (
@@ -439,7 +456,8 @@ export default function App() {
         </div>
 
         {/* ── RESULTS GRID ── */}
-        <div
+        <h2
+          id="live-results"
           style={{
             margin: "28px 0 12px",
             fontSize: "20px",
@@ -448,7 +466,7 @@ export default function App() {
           }}
         >
           ⚡ सभी सट्टा बाज़ार परिणाम (ALL LIVE RESULTS)
-        </div>
+        </h2>
 
         <div className="results-grid-life">
           {filtered.map((g) => {
@@ -488,7 +506,8 @@ export default function App() {
         </div>
 
         {/* ── MONTHLY ARCHIVE TABLE ── */}
-        <div
+        <h2
+          id="monthly-chart"
           style={{
             margin: "40px 0 12px",
             fontSize: "20px",
@@ -500,7 +519,7 @@ export default function App() {
           {chartData
             ? `${MONTH_NAMES[parseInt(chartData.month, 10) - 1]?.toUpperCase()} ${chartData.year}`
             : "ARCHIVE"}
-        </div>
+        </h2>
 
         <div className="archive-card-life">
           <table className="table-life" aria-label="Monthly Archive Chart">
@@ -569,26 +588,61 @@ export default function App() {
         {/* ── LATEST EDITORIAL / BLOG ARTICLES ── */}
         <BlogHomePreview onNavigate={navigateTo} />
 
+        {/* ── INFORMATIONAL GUIDE & FAQ SECTION ── */}
+        <section
+          id="faq"
+          aria-labelledby="biz-faq-heading"
+          style={{
+            marginTop: 36,
+            padding: "24px 20px",
+            borderRadius: 16,
+            background: "rgba(255, 255, 255, 0.03)",
+            border: "1px solid rgba(16, 185, 129, 0.25)",
+          }}
+        >
+          <h2
+            id="biz-faq-heading"
+            style={{ fontSize: 20, fontWeight: 800, color: "var(--emerald)", margin: "0 0 12px" }}
+          >
+            📘 Satta King Life Guide &amp; Frequently Asked Questions
+          </h2>
+          <p style={{ fontSize: 14, lineHeight: 1.75, color: "rgba(255,255,255,0.82)", marginBottom: 16 }}>
+            Matka Satta Biz organizes daily schedules, historical monthly record charts for Desawar, Gali, Faridabad, Ghaziabad, Delhi Bazar, and Shree Ganesh, and independent regulatory explainers in a clean mobile-friendly layout. All entries are published strictly for informational and statistical reference.
+          </p>
+          <div style={{ display: "grid", gap: 12 }}>
+            <article style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.08)" }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, color: "#ffffff", margin: "0 0 6px" }}>
+                Which markets are listed in the Matka Satta Biz monthly chart?
+              </h3>
+              <p style={{ fontSize: 13.5, lineHeight: 1.65, color: "rgba(255,255,255,0.78)", margin: 0 }}>
+                Our monthly archive displays chronological daily records from day 01 to day 31 for Desawar, Faridabad, Ghaziabad, and Gali, with selectors covering 2022 through 2026.
+              </p>
+            </article>
+            <article style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.08)" }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, color: "#ffffff", margin: "0 0 6px" }}>
+                How can visitors verify updates and read regulatory explainers?
+              </h3>
+              <p style={{ fontSize: 13.5, lineHeight: 1.65, color: "rgba(255,255,255,0.78)", margin: 0 }}>
+                Open our Editorial / Blog section to read sourced articles on India&apos;s Online Gaming Rules 2026, consumer awareness checklists, and verification practices.
+              </p>
+            </article>
+            <article style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.08)" }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, color: "#ffffff", margin: "0 0 6px" }}>
+                Does Matka Satta Biz accept wagers or sell guaranteed numbers?
+              </h3>
+              <p style={{ fontSize: 13.5, lineHeight: 1.65, color: "rgba(255,255,255,0.78)", margin: 0 }}>
+                No. This website is an informational archive and educational publishing portal for adult readers (18+) and does not operate betting games or predict outcomes.
+              </p>
+            </article>
+          </div>
+        </section>
+
         {/* ── FOOTER ── */}
         <footer className="footer-life">
           <div style={{ marginTop: 24 }}>
             <Footer onNavigate={navigateTo} />
           </div>
-
-          <p style={{ color: "var(--dim)", marginTop: 20, marginBottom: 12 }}>
-            {SITE_NAME} &bull; {SITE_DOMAIN} &bull; ALL RIGHTS RESERVED 2026
-          </p>
-          <div style={{ marginBottom: 16 }}>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-wa-life"
-            >
-              💬 24x7 WhatsApp हेल्पलाइन: {WHATSAPP_NUMBER}
-            </a>
-          </div>
-          <div>
+          <div style={{ marginTop: 16 }}>
             <select
               value={chartMonth}
               onChange={(e) => setChartMonth(e.target.value)}

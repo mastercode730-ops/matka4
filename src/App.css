@@ -182,3 +182,38 @@
     border-right-color: var(--border);
   }
 }
+
+/* ── MOBILE SPACING & ANTI-CONGESTION POLISH ── */
+@media (max-width: 640px) {
+  .header-life {
+    padding: 18px 12px 16px !important;
+  }
+  .header-life h1,
+  .header-life .site-brand-title {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+  }
+  .header-life .life-btn,
+  .header-life .btn-wa-life {
+    padding: 6px 11px !important;
+    font-size: 12px !important;
+  }
+  .wrap {
+    padding: 0 12px !important;
+  }
+  .wa-life-banner,
+  .hero-card-life {
+    padding: 16px 14px !important;
+    margin-top: 14px !important;
+  }
+  .results-grid-life {
+    gap: 10px !important;
+  }
+  .floating-wa,
+  .floating-bar {
+    bottom: 12px !important;
+  }
+  .footer-life {
+    padding-bottom: 64px !important;
+  }
+}
