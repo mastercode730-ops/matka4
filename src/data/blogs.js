@@ -3,6 +3,87 @@
 
 export const BLOG_POSTS = [
   {
+    slug: "fake-result-websites-seven-warning-signs-online-page",
+    path: "/fake-result-websites-seven-warning-signs-online-page/",
+    title: "Fake Result Websites: 7 Warning Signs That an Online Page May Be Unreliable",
+    seoTitle: "Fake Result Websites: 7 Warning Signs to Check Before You Trust a Page",
+    metaDescription: "Learn seven warning signs of fake result websites, copied portals and suspicious pages. Verify the source before sharing information or paying.",
+    primaryKeyword: "fake result websites",
+    supportingKeywords: ["fake result page", "online website scam", "suspicious result portal", "cyber safety India"],
+    searchIntent: "Informational / consumer awareness",
+    category: "Cyber Safety",
+    author: "Matka Satta Biz Editorial Desk",
+    publishedDate: "13 December 2026",
+    publishedDateISO: "2026-12-13",
+    updatedDate: "13 December 2026",
+    updatedDateISO: "2026-12-13",
+    readTime: "3–4 minutes",
+    image: "/images/matkasatta-biz-13-dec-2026.webp",
+    imageWidth: 362,
+    imageHeight: 724,
+    imageAlt: "Man reviewing a suspicious warning displayed on a computer screen; illustrative image.",
+    imageCaption: "Illustrative AI-generated editorial image; not an official document or news photograph.",
+    excerpt: "Learn seven warning signs of fake result websites, copied portals and suspicious pages. Verify the source before sharing information or paying.",
+    sections: [
+      {
+        heading: "The Story",
+        paragraphs: [
+          "A convincing website can be copied in minutes. Fraudulent pages may imitate familiar portals, use similar web addresses or display urgent messages to push visitors into acting quickly. The visual design is only one clue; the source and the behaviour of the page matter much more.",
+        ],
+      },
+      {
+        heading: "Seven Warning Signs",
+        unorderedList: [
+          "A slightly altered web address, extra characters or an unfamiliar domain ending.",
+          "No clear publisher identity, contact information or explanation of where the update came from.",
+          "Claims that cannot be found on the relevant official website or in a reliable announcement.",
+          "Pressure to pay a fee, share an OTP or enter banking details to view ordinary information.",
+          "Unexpected downloads, browser notifications or requests to install an unknown application.",
+          "Copied logos, spelling mistakes, broken links or inconsistent dates.",
+          "Claims of guaranteed results, secret access or information that must be shared immediately.",
+        ],
+      },
+      {
+        heading: "What to Do If A Page Looks Suspicious",
+        paragraphs: [
+          "Do not enter personal details or make a payment. Close the page, search for the organisation’s official website independently and compare the information there. If you have already shared banking credentials, contact your bank immediately.",
+        ],
+      },
+      {
+        heading: "If Money Has Been Lost",
+        paragraphs: [
+          "Report suspected financial cyber fraud promptly through helpline 1930 and the National Cyber Crime Reporting Portal. Preserve transaction references, phone numbers, messages and screenshots. Quick reporting can help authorities trace a transaction, although recovery is not guaranteed.",
+        ],
+      },
+      {
+        heading: "The Takeaway",
+        paragraphs: [
+          "A trusted-looking design is not proof of a trusted source. Verify the address, check the original announcement and avoid acting under pressure.",
+        ],
+      },
+      {
+        heading: "The Quick Take",
+        unorderedList: [
+          "Check the full web address",
+          "Do not pay to unlock ordinary information",
+          "Never share OTPs or UPI PINs",
+          "Report financial cyber fraud at 1930",
+        ],
+      }
+    ],
+    sources: [
+      {
+        label: "MHA cybercrime awareness advisory, 25 September 2026",
+        url: "https://cdnbbsr.s3waas.gov.in/s3ec056346dc723395e1ee8ef57f4883be/uploads/2026/11/2026112454-1.pdf",
+      },
+      {
+        label: "National Cyber Crime Reporting Portal",
+        url: "https://cybercrime.gov.in/",
+      }
+    ],
+    editorialNote: "The warning signs are general online-safety indicators. A single sign does not by itself prove that a website is fraudulent.",
+  },
+  {
     slug: "digital-arrest-scam-stop-think-take-action-india",
     path: "/digital-arrest-scam-stop-think-take-action-india/",
     title: "Digital Arrest Scams: Government Pushes ‘STOP– THINK–TAKE ACTION’ Message",
